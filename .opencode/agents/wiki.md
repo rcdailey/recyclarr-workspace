@@ -76,7 +76,7 @@ Status: done | partial | blocked
 Branch: <checked-out wiki branch>
 Changed: <wiki-relative paths, one line each with the change>
 Verification: <commands run and results>
-Open: <unverified claims, skipped pages, or questions for the caller>
+Open: <unverified claims or caller questions; omit items wiki rules settle, or cite the rule>
 ```
 
 ## Primary Mode
