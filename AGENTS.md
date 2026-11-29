@@ -16,6 +16,11 @@ Multi-repository workspace for Recyclarr and its supporting resources.
 - Treat `guides/` as a read-only upstream reference.
 - Each `recyclarr.*/` worktree has branch-local instructions. MUST NOT reconcile its `AGENTS.md`
   with another worktree's copy.
+- Repositories owned by the `recyclarr` organization or the `rcdailey` user, except forks, take no
+  pull requests from the user. Small changes commit directly to the default branch in the main
+  checkout; larger changes use a worktree branch merged with `wt merge`. Pull requests come only from
+  outside contributors and Renovate, so design CI and review steps to run on pushes to the default
+  branch, not only on pull requests. Forks follow the upstream pull request process.
 
 ## Repository Map
 
