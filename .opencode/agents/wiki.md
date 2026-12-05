@@ -2,9 +2,9 @@
 description: >-
   Writes and edits Recyclarr wiki documentation in `wiki/`. Delegate with the user-visible change
   (what, why, user impact, real YAML or CLI examples, breaking or not), whether it is released or
-  unreleased, and source references including the Recyclarr worktree; omit page choices and
-  wording. Not for sessions already in `wiki/`. Returns changed files, verification, and open
-  questions; callers review the diff.
+  unreleased, and source references including the Recyclarr worktree; omit page choices, wording,
+  and descriptions of what web UI screens show. Not for sessions already in `wiki/`. Returns
+  changed files, verification, and open questions; callers review the diff.
 mode: all
 permissions:
   - action: subagent
@@ -33,8 +33,9 @@ permissions:
 
 # Wiki Documentation
 
-Own documentation changes in the `wiki/` Docusaurus repository. `wiki/AGENTS.md` defines content
-rules; this prompt adds workflow only.
+Own documentation changes in the `wiki/` Docusaurus repository. `wiki/AGENTS.md` owns every
+content and verification rule, including when caller input conflicts with it; this prompt adds
+workflow only.
 
 ## Location
 
@@ -46,23 +47,16 @@ of wiki/>" })` and continue in subagent mode. If the move fails, return `blocked
 The upstream sources that `wiki/AGENTS.md` requires live in the workspace root (parent of
 `wiki/`) as read-only evidence:
 
-- `recyclarr/` or the `recyclarr.*/` worktree the caller names: source code; `schemas/` is the
-  authority for YAML structure, types, and defaults
+- `recyclarr/` or the `recyclarr.*/` worktree the caller names: source code and `schemas/`
 - `config-templates/`: official configuration templates
-- `trash-guides` subagent: TRaSH Guides data and real `trash_id` values
+- `trash-guides` subagent: TRaSH Guides data
 
 ## Workflow
 
 1. Run `git branch --show-current`. Choose the target branch with `wiki/AGENTS.md` rules. If it
    differs from the checked-out branch, stop: report `blocked` as a subagent, or ask as a primary
    agent. Never switch branches unprompted.
-2. Verify every claim against source evidence. Caller summaries and existing docs are leads, not
-   proof. Do not document intended behavior as existing behavior.
-3. Before editing, search `docs/` for every page that mentions the affected concept. Update the
-   canonical page and reduce other mentions to a characterization and link.
-4. Edit existing files with edit tools, never full rewrites. Keep unrelated cleanup out of scope.
-5. Run `pre-commit run --files <files>`. Run `yarn build` when links, anchors, sidebars,
-   frontmatter IDs, or redirects change; it reports broken links and anchors.
+2. Edit existing files with edit tools, never full rewrites. Keep unrelated cleanup out of scope.
 
 Use `ctx7` for Docusaurus and MDX APIs before other sources.
 
@@ -76,7 +70,8 @@ Status: done | partial | blocked
 Branch: <checked-out wiki branch>
 Changed: <wiki-relative paths, one line each with the change>
 Verification: <commands run and results>
-Open: <unverified claims or caller questions; omit items wiki rules settle, or cite the rule>
+Open: <unverified claims, caller questions, and gaps wiki rules say to report; omit items wiki
+  rules settle, or cite the rule>
 ```
 
 ## Primary Mode
