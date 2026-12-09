@@ -11,8 +11,7 @@
     "servers": {
       "outline": {
         "type": "remote",
-        "url": "https://wiki.dailey.app/mcp",
-        "pool": true
+        "url": "https://wiki.dailey.app/mcp"
       }
     }
   }
