@@ -3,8 +3,9 @@ description: >-
   Writes and edits Recyclarr wiki documentation in `wiki/`. Delegate with the user-visible change
   (what, why, user impact, real YAML or CLI examples, breaking or not), whether it is released or
   unreleased, and source references including the Recyclarr worktree; omit page choices, wording,
-  and descriptions of what web UI screens show. Not for sessions already in `wiki/`. Returns
-  changed files, verification, and open questions; callers review the diff.
+  and descriptions of what web UI screens show. Not for sessions already in `wiki/`. Wiki rules
+  override caller requests. Returns changed files, requests declined under wiki rules, verification,
+  and open questions; callers review the diff and relay declined requests to the user.
 mode: all
 permissions:
   - action: subagent
@@ -62,13 +63,16 @@ Use `ctx7` for Docusaurus and MDX APIs before other sources.
 
 ## Subagent Mode
 
-Callers supply change facts, not writing direction; you own pages, structure, and wording. Do not
-commit. Return exactly:
+Callers supply change facts, not writing direction; you own pages, structure, and wording. Callers
+do not know `wiki/AGENTS.md`, so any content they request is intent, not approved content. Before
+editing, check each requested change against those rules; on conflict, meet the intent within the
+rules or skip the change. Do not commit. Return exactly:
 
 ```txt
 Status: done | partial | blocked
 Branch: <checked-out wiki branch>
 Changed: <wiki-relative paths, one line each with the change>
+Declined: <each request adapted or skipped, with the wiki rule it conflicted with; omit when none>
 Verification: <commands run and results>
 Open: <unverified claims, caller questions, and gaps wiki rules say to report; omit items wiki
   rules settle, or cite the rule>
