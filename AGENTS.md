@@ -6,13 +6,13 @@ Multi-repository workspace for Recyclarr and its supporting resources.
 
 - Use local file and Git tools to inspect these clones. MUST NOT substitute GitHub or web research
   for local repository exploration.
-- Before inspecting a repository, run `git branch --show-current` in it. If the task names or
-  implies another branch, stop and notify the user.
-- Before a task first reads or edits `wiki/`, confirm the branch matches `wiki/AGENTS.md` branch
-  rules and `git status --short` is empty, then run `git pull --rebase`. CI force-rebases `next`
-  onto `master`, so local and remote routinely diverge; the rebase reconciles them. Stop and
-  report only a branch mismatch, unfinished changes, or a rebase conflict. Changes the current
-  task made do not block its later wiki steps.
+- Before inspecting a repository other than `wiki/`, run `git branch --show-current` in it. If the
+  task names or implies another branch, stop and notify the user.
+- Before a task first reads or edits `wiki/`, choose its branch with `wiki/AGENTS.md` branch rules.
+  When `git status --short` shows no changes, check that branch out if needed and run
+  `git pull --rebase` without asking. CI force-rebases `next` onto `master`, so local and remote
+  routinely diverge; the rebase reconciles them. Stop and report only uncommitted changes the
+  current task did not make, or a rebase conflict.
 - Follow each repository's own `AGENTS.md` for work in that repository.
 - Treat `guides/` as a read-only upstream reference.
 - Each `recyclarr.*/` worktree has branch-local instructions. MUST NOT reconcile its `AGENTS.md`

@@ -54,9 +54,10 @@ The upstream sources that `wiki/AGENTS.md` requires live in the workspace root (
 
 ## Workflow
 
-1. Run `git branch --show-current`. Choose the target branch with `wiki/AGENTS.md` rules. If it
-   differs from the checked-out branch, stop: report `blocked` as a subagent, or ask as a primary
-   agent. Never switch branches unprompted.
+1. Choose the target branch with `wiki/AGENTS.md` rules. When `git status --short` shows no
+   changes, check that branch out if needed and run `git pull --rebase` without asking; the rebase
+   reconciles CI's force-rebase of `next`. Stop on uncommitted changes the current task did not
+   make or on a rebase conflict: report `blocked` as a subagent, or ask as a primary agent.
 2. Edit existing files with edit tools, never full rewrites. Keep unrelated cleanup out of scope.
 
 Use `ctx7` for Docusaurus and MDX APIs before other sources.
