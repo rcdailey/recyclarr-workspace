@@ -14,7 +14,10 @@ Multi-repository workspace for Recyclarr and its supporting resources.
   routinely diverge; the rebase reconciles them. Stop and report only uncommitted changes the
   current task did not make, or a rebase conflict.
 - Follow each repository's own `AGENTS.md` for work in that repository.
-- Treat `guides/` as a read-only upstream reference.
+- Treat `guides/` as a read-only upstream reference, except to sync it: before a task first
+  delegates to `trash-guides`, run `git pull --ff-only` in `guides/` without asking when it is on
+  `master` and `git status --short` is empty. When the sync is skipped or fails, continue and tell
+  the user the lookup used an unsynced clone.
 - Each `recyclarr.*/` worktree has branch-local instructions. MUST NOT reconcile its `AGENTS.md`
   with another worktree's copy.
 - Repositories owned by the `recyclarr` organization or the `rcdailey` user, except forks, take no
