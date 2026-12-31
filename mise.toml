@@ -1,6 +1,15 @@
 [env]
+# mise owns the version; a self-update would overwrite the binary in its install directory
+BLACKSMITH_DISABLE_AUTO_UPDATE = "1"
 LINEAR_CLIENT_ID = "356e0c82210f6ddb8641c5aa96e63b22"
 RECYCLARR_CONFIG_DIR = "{{ [config_root, 'dev-configs', 'appdata'] | join_path | canonicalize }}"
 
 [tools]
 act = "latest"
+
+# Pinned because Blacksmith publishes no version list for mise to resolve "latest" from
+[tools."http:blacksmith"]
+version = "0.7.250"
+url = """https://clireleases.blacksmith.sh/cli/v{{ version }}/\
+{{ os(macos="darwin") }}/{{ arch(x64="amd64") }}/blacksmith"""
+bin = "blacksmith"
